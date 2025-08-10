@@ -1,0 +1,40 @@
+# -------- Core Framework --------
+fastapi==0.111.0          # API framework (can use Flask instead if preferred)
+uvicorn[standard]==0.29.0 # ASGI server for FastAPI
+pydantic==2.6.4           # Data validation & schema management
+
+# -------- AI / NLP --------
+langchain==0.2.7          # LangChain framework for LLM orchestration
+openai==1.30.1            # OpenAI API SDK
+tiktoken==0.7.0           # Token counting for LLM prompts
+
+# -------- Database --------
+pymongo[srv]==4.6.3       # MongoDB connection
+SQLAlchemy==2.0.31        # Optional if you add SQL-based storage
+psycopg2-binary==2.9.9    # PostgreSQL driver (if needed for structured DB)
+
+# -------- AWS / Cloud --------
+boto3==1.34.131           # AWS SDK for Python
+botocore==1.34.131        # Core dependency for boto3
+
+# -------- Utilities --------
+python-dotenv==1.0.1      # For loading env vars from .env
+requests==2.32.3          # HTTP requests
+numpy==1.26.4             # Numerical computations
+pandas==2.2.2             # Data processing
+
+# -------- ML / Model Serving --------
+scikit-learn==1.5.0       # ML training/evaluation
+joblib==1.4.2             # Model serialization
+pickle5==0.0.12           # Optional pickle support
+
+# -------- Logging & Debugging --------
+loguru==0.7.2             # Advanced logging
+rich==13.7.1              # Beautiful console output
+
+# -------- Testing --------
+pytest==8.2.2             # Testing framework
+
+# -------- Deployment --------
+gunicorn==21.2.0          # WSGI server (for Flask) or ASGI adapter
+docker==7.1.0             # Docker SDK for Python

@@ -1,0 +1,143 @@
+============================ AI Project Generator - Setup Instructions ============================
+
+--------------------------------------- Phase 1: Environment Setup ---------------------------------------
+1. Create project structure by executing `template.py` (project initializer).
+   python template.py
+
+2. Write `setup.py` and `pyproject.toml` to import local packages easily.
+   >> See crashcourse.txt for packaging basics.
+
+3. Create virtual environment "srs" and install dependencies:
+   conda create -n srs python=3.10 -y     # If using conda
+   conda activate srs
+   # OR (if using venv)
+   python -m venv srs
+   source srs/bin/activate                # Linux/Mac
+   srs\Scripts\activate                   # Windows
+
+4. Install required modules from `requirements.txt`:
+   pip install -r requirements.txt
+
+5. Verify installation:
+   pip list
+
+----------------------------------------- MongoDB Atlas Setup -----------------------------------------
+6. Sign up / log in to MongoDB Atlas → Create Project (name: "aiproj-gen").
+
+7. Create Cluster:
+   - Service: M0 Free
+   - Keep defaults, click "Create Deployment".
+
+8. Create DB user:
+   - Username: <your-username>
+   - Password: <your-password>
+
+9. Network Access:
+   - Add IP: `0.0.0.0/0` (Access from anywhere).
+
+10. Get connection string:
+   - "Drivers" → Driver: Python, Version: 3.6 or later.
+   - Save string, replace `<password>` with your password.
+
+-------------------------------------- Local MongoDB Connection Test --------------------------------------
+11. Create `notebook/` folder and inside create `mongodb_demo.ipynb`.
+
+12. Load sample dataset into MongoDB from notebook.
+
+13. Verify data in MongoDB Atlas UI → "Browse Collections".
+
+-------------------------------------- Logging & Exception Handling ---------------------------------------
+14. Implement `src/logger/__init__.py` with basic logging configuration.
+15. Implement `src/exception/__init__.py` with custom exception class.
+16. Test logging and exceptions in `demo.py`.
+
+----------------------------------------- Data Access & Config --------------------------------------------
+17. Define constants in `src/constants/__init__.py`.
+18. Implement `src/configuration/mongo_db_connection.py` for DB connection.
+19. Implement `src/data_access/project_data.py` to fetch/transform data.
+20. Define config entities in `src/entity/config_entity.py`.
+21. Define artifact entities in `src/entity/artifact_entity.py`.
+
+----------------------------------------- Core Components -------------------------------------------------
+22. Data Ingestion:
+    - Fetch raw data from MongoDB.
+    - Save to local `artifact/` folder.
+
+23. Data Validation:
+    - Implement schema validation (use `config/schema.yaml`).
+
+24. Data Transformation:
+    - Preprocess and prepare training-ready dataset.
+
+25. Model Trainer:
+    - Generate Python code dynamically for ML projects.
+    - Save models locally.
+
+26. Model Evaluation:
+    - Compare new vs old models.
+
+27. Model Pusher:
+    - Push trained models to AWS S3.
+
+------------------------------------------- AWS Setup ------------------------------------------------------
+28. Login to AWS console (Region: us-east-1).
+
+29. Create IAM user:
+    - Name: `aiproj-user`
+    - Policy: AdministratorAccess
+    - Generate Access Key/Secret Key.
+
+30. Configure AWS CLI or set environment variables:
+    export AWS_ACCESS_KEY_ID="..."
+    export AWS_SECRET_ACCESS_KEY="..."
+    export AWS_DEFAULT_REGION="us-east-1"
+
+31. Create S3 Bucket:
+    - Name: `aiproj-model-registry`
+    - Uncheck "Block all public access".
+
+-------------------------------------------- CI/CD Setup ---------------------------------------------------
+32. Create `Dockerfile` and `.dockerignore`.
+
+33. Create `.github/workflows/aws.yaml` for GitHub Actions.
+
+34. Create AWS ECR Repository:
+    - Name: `aiproj-gen`
+    - Copy repository URI.
+
+35. Create EC2 instance:
+    - Ubuntu 24.04
+    - t2.medium (2 vCPU, 4 GB RAM)
+    - 30 GB Storage
+    - Allow HTTP, HTTPS, Custom TCP 5080.
+
+36. Install Docker on EC2:
+    sudo apt-get update -y
+    curl -fsSL https://get.docker.com -o get-docker.sh
+    sudo sh get-docker.sh
+    sudo usermod -aG docker ubuntu
+    newgrp docker
+
+37. Setup GitHub Self-Hosted Runner on EC2:
+    - Go to GitHub → Repo → Settings → Actions → Runners → New self-hosted runner.
+    - Follow commands for Linux setup.
+    - Start runner: ./run.sh
+
+38. Add GitHub Secrets:
+    AWS_ACCESS_KEY_ID
+    AWS_SECRET_ACCESS_KEY
+    AWS_DEFAULT_REGION
+    ECR_REPO
+
+------------------------------------------- Deployment -----------------------------------------------------
+39. Commit & Push code to trigger CI/CD.
+40. Allow inbound rule in EC2 Security Group for port 5080.
+41. Access app in browser:
+    http://<EC2-Public-IP>:5080
+
+------------------------------------------- Notes ----------------------------------------------------------
+- All components use OOP for modularity and easy debugging.
+- Use `src/utils/main_utils.py` for shared helper functions.
+- Add `artifact/` to `.gitignore`.
+- Update `config/model.yaml` & `config/schema.yaml` as needed.
+- Future improvement: Add K8s deployment.
